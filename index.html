@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ee">
+    <title>Runstreak</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar" aria-label="Runstreak">
+        <div>
+          <p class="eyebrow">Runstreak</p>
+          <h1>Dag <span id="streakDay">0</span></h1>
+        </div>
+        <button id="todayButton" class="icon-button" type="button" aria-label="Visa idag" title="Visa idag">
+          <span aria-hidden="true">◎</span>
+        </button>
+      </header>
+
+      <section class="quick-log" aria-labelledby="quickLogTitle">
+        <div class="quick-log__head">
+          <div>
+            <h2 id="quickLogTitle">Idag</h2>
+            <p id="todayStatus">Inte loggad än</p>
+          </div>
+          <div class="today-mark" id="todayMark" aria-hidden="true"></div>
+        </div>
+
+        <form id="runForm" class="run-form" autocomplete="off">
+          <label class="km-field" for="kmInput">
+            <span>km</span>
+            <input id="kmInput" name="km" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="5.0">
+          </label>
+          <button class="primary-button" type="submit">Logga</button>
+        </form>
+
+        <div class="chip-row" aria-label="Snabba distanser">
+          <button type="button" class="chip" data-km="2">2</button>
+          <button type="button" class="chip" data-km="3">3</button>
+          <button type="button" class="chip" data-km="5">5</button>
+          <button type="button" class="chip" data-km="10">10</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Statistik">
+        <article class="stat-panel stat-panel--main">
+          <span>Nuvarande streak</span>
+          <strong><span id="currentStreak">0</span> dagar</strong>
+        </article>
+        <article class="stat-panel">
+          <span>Totalt</span>
+          <strong><span id="totalKm">0</span> km</strong>
+        </article>
+        <article class="stat-panel">
+          <span>Den här streaken</span>
+          <strong><span id="streakKm">0</span> km</strong>
+        </article>
+      </section>
+
+      <section class="calendar-area" aria-labelledby="monthTitle">
+        <div class="calendar-toolbar">
+          <button id="prevMonth" class="icon-button" type="button" aria-label="Föregående månad" title="Föregående månad">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <h2 id="monthTitle">Månad</h2>
+          <button id="nextMonth" class="icon-button" type="button" aria-label="Nästa månad" title="Nästa månad">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="weekday-row" aria-hidden="true">
+          <span>Mån</span>
+          <span>Tis</span>
+          <span>Ons</span>
+          <span>Tor</span>
+          <span>Fre</span>
+          <span>Lör</span>
+          <span>Sön</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid" aria-label="Kalender"></div>
+      </section>
+    </main>
+
+    <dialog id="editDialog" class="edit-dialog">
+      <form method="dialog" id="editForm">
+        <div class="dialog-head">
+          <div>
+            <span id="editDateLabel">Datum</span>
+            <h2 id="editTitle">Logga pass</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" aria-label="Stäng" title="Stäng">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <label class="km-field km-field--dialog" for="editKmInput">
+          <span>km</span>
+          <input id="editKmInput" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="5.0">
+        </label>
+        <div class="dialog-actions">
+          <button id="deleteRun" class="ghost-button" type="button">Ta bort</button>
+          <button class="primary-button" value="default" type="submit">Spara</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

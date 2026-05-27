@@ -1,0 +1,414 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #fffdf8;
+  --surface-strong: #ffffff;
+  --ink: #20211f;
+  --muted: #696d68;
+  --line: #ded9cd;
+  --green-1: #dff1d8;
+  --green-2: #a8d993;
+  --green-3: #62b85f;
+  --green-4: #247d46;
+  --accent: #e4663a;
+  --accent-dark: #b94225;
+  --shadow: 0 18px 45px rgba(41, 35, 25, 0.1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(228, 102, 58, 0.12), transparent 32rem),
+    linear-gradient(315deg, rgba(36, 125, 70, 0.11), transparent 30rem),
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(100%, 760px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.topbar,
+.quick-log,
+.calendar-area,
+.stat-panel {
+  background: rgba(255, 253, 248, 0.9);
+  border: 1px solid rgba(222, 217, 205, 0.9);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.topbar {
+  min-height: 132px;
+  padding: 22px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.stat-panel > span,
+.quick-log__head p,
+#editDateLabel {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  margin-top: 6px;
+  font-size: clamp(4rem, 18vw, 8rem);
+  line-height: 0.9;
+}
+
+.quick-log {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.quick-log__head,
+.calendar-toolbar,
+.dialog-head,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quick-log h2,
+.calendar-toolbar h2,
+.dialog-head h2 {
+  font-size: 1.15rem;
+}
+
+.today-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c9c4b9;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.75);
+}
+
+.today-mark.is-logged {
+  background: var(--green-3);
+}
+
+.run-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.km-field {
+  height: 56px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.km-field span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.km-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.primary-button,
+.ghost-button,
+.chip,
+.icon-button {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-weight: 800;
+}
+
+.primary-button {
+  padding: 0 22px;
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent-dark);
+}
+
+.primary-button:hover {
+  background: #d5572e;
+}
+
+.chip-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.chip {
+  color: var(--ink);
+  background: #efece3;
+  border-color: var(--line);
+}
+
+.chip:hover,
+.icon-button:hover,
+.ghost-button:hover {
+  background: #e7e2d7;
+}
+
+.icon-button {
+  width: 44px;
+  padding: 0;
+  color: var(--ink);
+  background: #f2efe7;
+  border-color: var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-panel {
+  min-height: 104px;
+  padding: 16px;
+  display: grid;
+  align-content: space-between;
+}
+
+.stat-panel strong {
+  font-size: clamp(1.35rem, 5vw, 2.25rem);
+  line-height: 1;
+}
+
+.stat-panel--main {
+  color: white;
+  background: #263f35;
+  border-color: #263f35;
+}
+
+.stat-panel--main span {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.calendar-area {
+  padding: 18px;
+}
+
+.calendar-toolbar {
+  margin-bottom: 14px;
+}
+
+.weekday-row,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.weekday-row {
+  margin-bottom: 8px;
+}
+
+.weekday-row span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.day-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface-strong);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.day-cell span {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(0.82rem, 2.8vw, 1rem);
+  font-weight: 800;
+}
+
+.day-cell small {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  z-index: 1;
+  color: rgba(32, 33, 31, 0.78);
+  font-size: clamp(0.56rem, 2vw, 0.72rem);
+  font-weight: 800;
+}
+
+.day-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.day-cell[data-level="1"]::before {
+  background: var(--green-1);
+}
+
+.day-cell[data-level="2"]::before {
+  background: var(--green-2);
+}
+
+.day-cell[data-level="3"]::before {
+  background: var(--green-3);
+}
+
+.day-cell[data-level="4"] {
+  color: white;
+  border-color: #1f6f3d;
+}
+
+.day-cell[data-level="4"]::before {
+  background: var(--green-4);
+}
+
+.day-cell[data-level="4"] small {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.day-cell.is-empty {
+  visibility: hidden;
+}
+
+.day-cell.is-today {
+  outline: 3px solid rgba(228, 102, 58, 0.35);
+  outline-offset: 1px;
+}
+
+.day-cell:focus-visible,
+.primary-button:focus-visible,
+.ghost-button:focus-visible,
+.chip:focus-visible,
+.icon-button:focus-visible {
+  outline: 3px solid rgba(36, 125, 70, 0.28);
+  outline-offset: 2px;
+}
+
+.edit-dialog {
+  width: min(calc(100vw - 32px), 420px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 28px 90px rgba(32, 33, 31, 0.28);
+}
+
+.edit-dialog::backdrop {
+  background: rgba(32, 33, 31, 0.28);
+}
+
+.edit-dialog form {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.km-field--dialog {
+  height: 64px;
+}
+
+.ghost-button {
+  padding: 0 16px;
+  color: var(--ink);
+  background: #f2efe7;
+  border-color: var(--line);
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .topbar {
+    min-height: 112px;
+    padding: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-panel--main {
+    grid-column: 1 / -1;
+  }
+
+  .quick-log,
+  .calendar-area {
+    padding: 14px;
+  }
+
+  .run-form {
+    grid-template-columns: 1fr;
+  }
+
+  .primary-button {
+    width: 100%;
+  }
+
+  .weekday-row,
+  .calendar-grid {
+    gap: 5px;
+  }
+}
