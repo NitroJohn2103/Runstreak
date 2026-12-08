@@ -49,6 +49,23 @@ document.querySelectorAll("[data-km]").forEach((button) => {
   });
 });
 
+// Export till HYBRID 84: alla löprundor som en JSON-fil (delas via iOS-menyn om det går).
+document.querySelector("#exportRuns").addEventListener("click", async () => {
+  const json = JSON.stringify({ app: "runstreak", exportedAt: new Date().toISOString(), entries: state.entries }, null, 1);
+  const name = `runstreak-${dateKey(new Date())}.json`;
+  const file = new File([json], name, { type: "application/json" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: "Runstreak" }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+
 els.prevMonth.addEventListener("click", () => {
   state.viewDate = addMonths(state.viewDate, -1);
   renderCalendar();
